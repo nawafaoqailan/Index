@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المملكة العربية السعودية | إنجازات نحو المستقبل 2030</title>
+  <meta name="description" content="منصة رقمية وطنية متكاملة تستعرض مسيرة المملكة العربية السعودية، رؤية 2030، الإنجازات الوطنية، المشاريع الكبرى، وطموحات المستقبل." />
+
+  <!-- Google Fonts: Readex Pro & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saudi: {
+              dark: '#004d26',
+              deep: '#0a3820',
+              primary: '#006C35',
+              light: '#0f8a4b',
+              gold: '#C5A059',
+              goldLight: '#D4AF37',
+              ivory: '#FAF9F6',
+              cream: '#F4F1EA',
+              sand: '#EAE5DA'
+            }
+          },
+          fontFamily: {
+            sans: ['"Readex Pro"', '"Cairo"', 'sans-serif'],
+            display: ['"Cairo"', '"Readex Pro"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1A2421;
+      font-family: 'Readex Pro', 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* زخرفة هندسية خفيفة مستوحاة من التراث السعودي */
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(0, 108, 53, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 45%, #C5A059 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #062816 0%, #004d26 48%, #006C35 100%);
+      position: relative;
+    }
+
+    /* حركات الانتقال بين الصفحات */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* تأثير الظهور عند التمرير */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* تأثير تكبير البطاقات */
+    .card-hover {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(0, 77, 38, 0.16);
+      border-color: rgba(197, 160, 89, 0.55);
+    }
+
+    .zoom-img-wrapper svg,
+    .zoom-img-wrapper img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zoom-img-wrapper:hover svg,
+    .zoom-img-wrapper:hover img {
+      transform: scale(1.07);
+    }
+
+    /* شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #006C35;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #004d26;
+    }
+
+    /* حالة زر التنقل النشط */
+    .nav-link.active-nav {
+      color: #D4AF37;
+      background: rgba(255, 255, 255, 0.08);
+      border-bottom: 2px solid #D4AF37;
+    }
+
+    /* خط زمني */
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 1.25rem;
+      width: 2px;
+      background: linear-gradient(to bottom, #006C35, #C5A059, #004d26);
+    }
+    @media (min-width: 768px) {
+      .timeline-line::before {
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== شريط التنقل العلوي الثابت ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-saudi-deep/95 backdrop-blur-md text-white border-b border-saudi-gold/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- الشعار الوطني -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-saudi-goldLight to-saudi-gold p-[2px] shadow-md group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[10px] bg-saudi-dark flex items-center justify-center">
+              <!-- أيقونة السيفين والنخلة الرمزية (SVG) -->
+              <svg class="w-7 h-7 text-saudi-goldLight" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M24 8v20"/>
+                <path d="M24 14c-4-4-9-4-12-1 4 1 8 2 12 5"/>
+                <path d="M24 14c4-4 9-4 12-1-4 1-8 2-12 5"/>
+                <path d="M24 19c-3-2-7-2-10 0 3 1 6 1 10 3"/>
+                <path d="M24 19c3-2 7-2 10 0-3 1-6 1-10 3"/>
+                <path d="M12 38l24-12"/>
+                <path d="M36 38L12 26"/>
+                <circle cx="24" cy="34" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hidden sm:block">
+            <div class="font-display font-extrabold text-base md:text-lg leading-tight tracking-wide">المملكة العربية السعودية</div>
+            <div class="text-[11px] text-saudi-goldLight font-medium">إنجازات نحو المستقبل 2030</div>
+          </div>
+        </button>
+
+        <!-- روابط التنقل لسطح المكتب -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="القائمة الرئيسية">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link active-nav px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:text-saudi-goldLight hover:bg-white/5">الرئيسية</button>
+          <button onclick="navigateTo('vision')" data-nav="vision" class="nav-link px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:text-saudi-goldLight hover:bg-white/5">رؤية السعودية 2030</button>
+          <button onclick="navigateTo('achievements')" data-nav="achievements" class="nav-link px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:text-saudi-goldLight hover:bg-white/5">الإنجازات الوطنية</button>
+          <button onclick="navigateTo('projects')" data-nav="projects" class="nav-link px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:text-saudi-goldLight hover:bg-white/5">المشاريع الكبرى</button>
+          <button onclick="navigateTo('future')" data-nav="future" class="nav-link px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:text-saudi-goldLight hover:bg-white/5">المستقبل والمعرض</button>
+        </nav>
+
+        <!-- أزرار البحث والقائمة للجوال -->
+        <div class="flex items-center gap-2">
+          <button onclick="openSearchModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-medium transition-all" aria-label="بحث في المنصة">
+            <svg class="w-4 h-4 text-saudi-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <span class="hidden md:inline text-xs text-white/90">بحث سريع...</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-all" aria-label="فتح القائمة">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- القائمة المتجاوبة للجوال -->
+    <div id="mobileMenu" class="lg:hidden hidden bg-saudi-dark border-t border-saudi-gold/20 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+      <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold hover:bg-white/10">الرئيسية</button>
+      <button onclick="navigateTo('vision'); toggleMobileMenu();" data-nav="vision" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold hover:bg-white/10">رؤية السعودية 2030</button>
+      <button onclick="navigateTo('achievements'); toggleMobileMenu();" data-nav="achievements" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold hover:bg-white/10">الإنجازات الوطنية</button>
+      <button onclick="navigateTo('projects'); toggleMobileMenu();" data-nav="projects" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold hover:bg-white/10">المشاريع الكبرى</button>
+      <button onclick="navigateTo('future'); toggleMobileMenu();" data-nav="future" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-semibold hover:bg-white/10">المستقبل والمعرض</button>
+    </div>
+  </header>
+
+  <!-- ==================== المحتوى الرئيسي (5 صفحات SPA) ==================== -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 1: الرئيسية                                                     -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-view active">
+      <!-- الواجهة الافتتاحية البانورامية -->
+      <div class="hero-bg text-white overflow-hidden">
+        <!-- خلفية فنية SVG لمعالم الرياض والهوية الوطنية -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+          <svg class="w-full h-full" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1440 620" fill="none">
+            <defs>
+              <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#004d26" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <circle cx="720" cy="180" r="240" fill="url(#skyGlow)"/>
+            <!-- خطوط أفق معماري تجريدي للرياض -->
+            <path d="M0 620V500h90v120M110 620V440h65v180M200 620V480h80v140M310 620V380l28-90 28 90v240M400 620V450h70v170" fill="#D4AF37" fill-opacity="0.18"/>
+            <!-- برج المملكة التجريدي -->
+            <path d="M675 620V210c0-10 15-10 18 0l20 120c3 15 17 15 20 0l20-120c3-10 18-10 18 0v410h-96z" fill="#D4AF37" fill-opacity="0.28"/>
+            <!-- برج الفيصلية التجريدي -->
+            <path d="M900 620l42-340 42 340h-84z" fill="#D4AF37" fill-opacity="0.22"/>
+            <circle cx="942" cy="365" r="18" fill="#F3E5AB" fill-opacity="0.45"/>
+            <path d="M1040 620V460h90v160M1160 620V410h75v210M1260 620V490h180v130" fill="#D4AF37" fill-opacity="0.15"/>
+            <!-- منحنيات صحراوية ذهبية ناعمة -->
+            <path d="M0 560 Q360 510 720 565 T1440 540 V620 H0 Z" fill="#062816" fill-opacity="0.8"/>
+          </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-saudi-gold/40 backdrop-blur-sm text-saudi-goldLight text-xs sm:text-sm font-semibold mb-6">
+              <span class="w-2 h-2 rounded-full bg-saudi-goldLight animate-pulse"></span>
+              منصة وطنية رقمية | رؤية السعودية 2030
+            </div>
+
+            <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.2] mb-6">
+              طموح وطن..<br />
+              <span class="gold-gradient-text">يصنع المستقبل</span>
+            </h1>
+
+            <p class="text-white/90 text-base sm:text-lg lg:text-xl leading-relaxed mb-8 font-light">
+              اكتشف قصة التحوّل الوطني التاريخي للمملكة العربية السعودية؛ من جذور راسخة وإرث حضاري عريق، إلى اقتصاد مزدهر ومجتمع حيوي ومشاريع عملاقة تعيد رسم خارطة المستقبل.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <button onclick="navigateTo('vision')" class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-saudi-goldLight to-saudi-gold text-saudi-deep font-bold text-sm sm:text-base shadow-lg hover:shadow-saudi-gold/30 hover:scale-[1.02] transition-all">
+                استكشف رؤية 2030
+              </button>
+              <button onclick="navigateTo('projects')" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all">
+                المشاريع الوطنية الكبرى
+              </button>
+            </div>
+          </div>
+
+          <!-- شريط ملخص سريع -->
+          <div class="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-right">
+            <div>
+              <div class="text-saudi-goldLight font-display font-extrabold text-2xl sm:text-3xl">2016</div>
+              <div class="text-xs sm:text-sm text-white/75 mt-1">عام إطلاق رؤية السعودية 2030</div>
+            </div>
+            <div>
+              <div class="text-saudi-goldLight font-display font-extrabold text-2xl sm:text-3xl">11</div>
+              <div class="text-xs sm:text-sm text-white/75 mt-1">برنامجاً لتحقيق الرؤية</div>
+            </div>
+            <div>
+              <div class="text-saudi-goldLight font-display font-extrabold text-2xl sm:text-3xl">93%</div>
+              <div class="text-xs sm:text-sm text-white/75 mt-1">من مؤشرات الأداء حققت أو تجاوزت مستهدفاتها*</div>
+            </div>
+            <div>
+              <div class="text-saudi-goldLight font-display font-extrabold text-2xl sm:text-3xl">3</div>
+              <div class="text-xs sm:text-sm text-white/75 mt-1">ركائز استراتيجية متكاملة</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-white/55 mt-4">*المصدر: التقرير السنوي لرؤية السعودية 2030 (بيانات معلنة 2024/2025 - vision2030.gov.sa)</p>
+        </div>
+      </div>
+
+      <!-- نبذة عن المملكة ورؤية 2030 -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5 reveal">
+            <span class="inline-block text-saudi-primary font-bold text-sm tracking-wide">مسيرة التطور والبناء</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-saudi-deep leading-snug">
+              من التأسيس المبارك إلى قيادة المستقبل العالمي
+            </h2>
+            <p class="text-gray-700 leading-relaxed text-base sm:text-lg">
+              تمتلك المملكة العربية السعودية مكانة استثنائية بصفتها عمقاً عربياً وإسلامياً، وقوة استثمارية رائدة، ومحور ربط بين القارات الثلاث. ومنذ توحيدها على يد الملك عبدالعزيز آل سعود -رحمه الله- عام 1932، واصلت المملكة مسيرة نهضوية متسارعة في التعليم والبنية التحتية والاقتصاد والخدمات.
+            </p>
+            <p class="text-gray-700 leading-relaxed text-base">
+              وفي 25 أبريل 2016، أُطلقت <strong class="text-saudi-dark">رؤية السعودية 2030</strong> بقيادة خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وصاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد رئيس مجلس الوزراء، لتكون خارطة طريق طموحة لتنويع الاقتصاد، وتمكين الإنسان السعودي، وبناء وطن طموح ومجتمع حيوي.
+            </p>
+            <div class="pt-3 flex flex-wrap gap-3">
+              <button onclick="navigateTo('achievements')" class="inline-flex items-center gap-2 text-saudi-primary font-bold hover:text-saudi-dark transition-colors">
+                تصفح الإنجازات الوطنية
+                <span>←</span>
+              </button>
+              <span class="text-gray-300">|</span>
+              <button onclick="navigateTo('future')" class="inline-flex items-center gap-2 text-saudi-gold font-bold hover:text-saudi-dark transition-colors">
+                استعرض طموحات ما بعد 2030
+                <span>←</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 reveal">
+            <div class="rounded-3xl bg-saudi-cream border border-saudi-gold/30 p-7 sm:p-8 shadow-lg islamic-pattern">
+              <h3 class="font-display font-bold text-xl text-saudi-deep mb-5 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-saudi-gold"></span>
+                الركائز الثلاث لرؤية 2030
+              </h3>
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-white border border-saudi-sand shadow-sm">
+                  <div class="font-bold text-saudi-primary mb-1">1. مجتمع حيوي</div>
+                  <p class="text-sm text-gray-600">ترسيخ القيم الوطنية، وتعزيز جودة الحياة، وتمكين الثقافة والترفيه والرياضة والصحة.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-saudi-sand shadow-sm">
+                  <div class="font-bold text-saudi-primary mb-1">2. اقتصاد مزدهر</div>
+                  <p class="text-sm text-gray-600">تنويع مصادر الدخل، وجذب الاستثمارات العالمية، ودعم القطاعات الواعدة والتقنية والسياحة.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-saudi-sand shadow-sm">
+                  <div class="font-bold text-saudi-primary mb-1">3. وطن طموح</div>
+                  <p class="text-sm text-gray-600">حكومة فاعلة وشفافة، ومسؤولية اجتماعية، واستدامة مالية وكفاءة في الأداء الحكومي.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- لوحة مؤشرات وإحصائيات وطنية بأرقام متحركة -->
+      <div class="bg-saudi-deep text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="text-saudi-goldLight font-bold text-sm">أرقام ومؤشرات موثقة</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">أبرز المؤشرات الوطنية المحققة</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-white/70 max-w-md">
+              جميع المؤشرات تستند إلى أحدث البيانات المعلنة رسمياً في التقارير السنوية لرؤية السعودية 2030 مع التمييز بين المحقق والمستهدف.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- مؤشر 1 -->
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm card-hover">
+              <div class="text-xs text-saudi-goldLight font-semibold mb-2">السياحة (عدد السياح)</div>
+              <div class="font-display font-black text-4xl text-white flex items-baseline gap-1">
+                <span class="counter" data-target="109">0</span>
+                <span class="text-xl text-saudi-goldLight">مليون</span>
+              </div>
+              <p class="text-xs text-white/75 mt-2">إجمالي السياح المحليين والدوليين في عام 2023/2024، متجاوزاً مستهدف 100 مليون لعام 2030.</p>
+              <div class="mt-4 pt-3 border-t border-white/10 flex justify-between text-[11px] text-white/60">
+                <span>المستهدف الجديد: 150 مليون</span>
+                <span>المصدر: وزارة السياحة</span>
+              </div>
+            </div>
+
+            <!-- مؤشر 2 -->
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm card-hover">
+              <div class="text-xs text-saudi-goldLight font-semibold mb-2">تملك المساكن للأسر السعودية</div>
+              <div class="font-display font-black text-4xl text-white flex items-baseline gap-1">
+                <span class="counter" data-target="63.7" data-decimals="1">0</span>
+                <span class="text-xl text-saudi-goldLight">%</span>
+              </div>
+              <p class="text-xs text-white/75 mt-2">ارتفعت النسبة من خط الأساس (47%) في 2016 إلى أكثر من 63.7% محقق بنهاية 2023.</p>
+              <div class="mt-4 pt-3 border-t border-white/10 flex justify-between text-[11px] text-white/60">
+                <span>المستهدف 2030: 70%</span>
+                <span>المصدر: برنامج الإسكان</span>
+              </div>
+            </div>
+
+            <!-- مؤشر 3 -->
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm card-hover">
+              <div class="text-xs text-saudi-goldLight font-semibold mb-2">مشاركة المرأة في سوق العمل</div>
+              <div class="font-display font-black text-4xl text-white flex items-baseline gap-1">
+                <span class="counter" data-target="35.3" data-decimals="1">0</span>
+                <span class="text-xl text-saudi-goldLight">%</span>
+              </div>
+              <p class="text-xs text-white/75 mt-2">تجاوزت النسبة المستهدف الأصلي لعام 2030 (30%) مبكراً، من خط أساس 19.4% عام 2016.</p>
+              <div class="mt-4 pt-3 border-t border-white/10 flex justify-between text-[11px] text-white/60">
+                <span>المستهدف: 30% (تحقق)</span>
+                <span>المصدر: هيئة الإحصاء</span>
+              </div>
+            </div>
+
+            <!-- مؤشر 4 -->
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm card-hover">
+              <div class="text-xs text-saudi-goldLight font-semibold mb-2">الأنشطة غير النفطية</div>
+              <div class="font-display font-black text-4xl text-white flex items-baseline gap-1">
+                <span class="counter" data-target="52">0</span>
+                <span class="text-xl text-saudi-goldLight">%</span>
+              </div>
+              <p class="text-xs text-white/75 mt-2">مساهمة الأنشطة غير النفطية في الناتج المحلي الإجمالي الحقيقي مع تسارع التنويع الاقتصادي.</p>
+              <div class="mt-4 pt-3 border-t border-white/10 flex justify-between text-[11px] text-white/60">
+                <span>بيانات: 2024</span>
+                <span>المصدر: وزارة الاقتصاد</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم مختصر للمشاريع الكبرى -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 reveal">
+          <div>
+            <span class="text-saudi-primary font-bold text-sm">رؤية تتجسد على أرض الواقع</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-saudi-deep mt-1">مشاريع وطنية كبرى</h2>
+          </div>
+          <button onclick="navigateTo('projects')" class="px-5 py-2.5 rounded-xl bg-saudi-primary text-white text-sm font-semibold hover:bg-saudi-dark transition-colors">
+            عرض جميع المشاريع (7) ←
+          </button>
+        </div>
+
+        <div id="homeProjectsPreview" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- تُعبأ ديناميكياً من JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 2: رؤية السعودية 2030                                           -->
+    <!-- ===================================================================== -->
+    <section id="page-vision" class="page-view">
+      <!-- ترويسة الصفحة -->
+      <div class="hero-bg text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="inline-flex items-center gap-2 text-saudi-goldLight text-xs font-bold mb-3">
+            <span>أُطلقت في 25 أبريل 2016</span>
+            <span>•</span>
+            <span>18 رجب 1437هـ</span>
+          </div>
+          <h1 class="font-display font-black text-3xl sm:text-5xl mb-4">رؤية السعودية 2030</h1>
+          <p class="text-white/85 max-w-3xl text-base sm:text-lg leading-relaxed">
+            خطة استراتيجية وطنية شاملة تهدف إلى استثمار مكامن القوة في المملكة العربية السعودية لبناء اقتصاد مزدهر غير معتمد كلياً على النفط، ومجتمع حيوي متماسك، ووطن طموح بكفاءة حكومية عالية.
+          </p>
+        </div>
+      </div>
+
+      <!-- الركائز الثلاث -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-saudi-primary font-bold text-sm">الإطار الاستراتيجي</span>
+          <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">الركائز الثلاث للرؤية</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 reveal">
+          <!-- مجتمع حيوي -->
+          <div class="rounded-3xl bg-white border border-saudi-sand p-7 shadow-sm card-hover">
+            <div class="w-14 h-14 rounded-2xl bg-saudi-primary/10 text-saudi-primary flex items-center justify-center mb-5">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-saudi-deep mb-3">مجتمع حيوي</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+              بيئة إيجابية وجاذبة تتيح للمواطنين والمقيمين حياة صحية ومتوازنة، مع الاعتزاز بالهوية الوطنية والاعتدال والتسامح، والارتقاء بخدمات الحرمين الشريفين.
+            </p>
+            <ul class="text-xs text-gray-700 space-y-2 border-t border-saudi-sand pt-4">
+              <li>• قيم راسخة وهوية وطنية أصيلة</li>
+              <li>• بيئة عامرة وجودة حياة متقدمة</li>
+              <li>• بنيان متين ورعاية صحية واجتماعية شاملة</li>
+            </ul>
+          </div>
+
+          <!-- اقتصاد مزدهر -->
+          <div class="rounded-3xl bg-white border border-saudi-sand p-7 shadow-sm card-hover">
+            <div class="w-14 h-14 rounded-2xl bg-saudi-gold/15 text-saudi-gold flex items-center justify-center mb-5">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-saudi-deep mb-3">اقتصاد مزدهر</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+              توفير فرص للجميع عبر بناء منظومة تعليمية مرتبطة بسوق العمل، وتنمية المنشآت الصغيرة والمتوسطة، وتطوير القطاعات الواعدة وجذب الاستثمارات العالمية.
+            </p>
+            <ul class="text-xs text-gray-700 space-y-2 border-t border-saudi-sand pt-4">
+              <li>• فرصة مثمرة وتمكين للقطاع الخاص</li>
+              <li>• استثمار فاعل عبر صندوق الاستثمارات العامة</li>
+              <li>• تنافسية جاذبة وموقع لوجستي عالمي</li>
+            </ul>
+          </div>
+
+          <!-- وطن طموح -->
+          <div class="rounded-3xl bg-white border border-saudi-sand p-7 shadow-sm card-hover">
+            <div class="w-14 h-14 rounded-2xl bg-saudi-deep/10 text-saudi-deep flex items-center justify-center mb-5">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-saudi-deep mb-3">وطن طموح</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+              تطبيق مبادئ الشفافية والمساءلة في القطاع العام، وتبني الحكومة الرقمية، وتعزيز ثقافة المسؤولية الاجتماعية والعمل التطوعي لدى المواطنين.
+            </p>
+            <ul class="text-xs text-gray-700 space-y-2 border-t border-saudi-sand pt-4">
+              <li>• حكومة فاعلة وخدمات رقمية متكاملة</li>
+              <li>• مواطنة مسؤولة ونمو القطاع غير الربحي</li>
+              <li>• استدامة مالية وكفاءة في الإنفاق</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- برامج تحقيق الرؤية (11 برنامجاً) -->
+      <div class="bg-saudi-cream py-16 border-y border-saudi-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-10 reveal">
+            <span class="text-saudi-primary font-bold text-sm">التنفيذ والحوكمة</span>
+            <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">برامج تحقيق الرؤية (11 برنامجاً رئيسياً)</h2>
+          </div>
+
+          <div id="visionProgramsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+            <!-- تُعبأ ديناميكياً من JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- خط زمني لمراحل الرؤية -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-saudi-primary font-bold text-sm">مراحل التحول</span>
+          <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">الخط الزمني لتنفيذ رؤية 2030</h2>
+        </div>
+
+        <div class="relative timeline-line space-y-10 pr-10 md:pr-0 reveal">
+          <!-- مرحلة 1 -->
+          <div class="md:grid md:grid-cols-2 md:gap-10 items-center relative">
+            <div class="md:text-left bg-white p-6 rounded-2xl border border-saudi-sand shadow-sm">
+              <span class="inline-block px-3 py-1 rounded-full bg-saudi-primary/10 text-saudi-primary text-xs font-bold mb-2">المرحلة الأولى (2016 - 2020)</span>
+              <h3 class="font-display font-bold text-xl text-saudi-deep mb-2">تأسيس البنية التحتية والحوكمة</h3>
+              <p class="text-sm text-gray-600">إطلاق الرؤية، وتأسيس برامج تحقيق الرؤية، وتحسين كفاءة الإنفاق الحكومي، وبدء التحول الرقمي والإصلاحات التشريعية.</p>
+            </div>
+            <div class="hidden md:block"></div>
+          </div>
+
+          <!-- مرحلة 2 -->
+          <div class="md:grid md:grid-cols-2 md:gap-10 items-center relative">
+            <div class="hidden md:block"></div>
+            <div class="bg-white p-6 rounded-2xl border border-saudi-sand shadow-sm">
+              <span class="inline-block px-3 py-1 rounded-full bg-saudi-gold/20 text-saudi-deep text-xs font-bold mb-2">المرحلة الثانية (2021 - 2025)</span>
+              <h3 class="font-display font-bold text-xl text-saudi-deep mb-2">تسريع الإنجاز وتنويع الاقتصاد</h3>
+              <p class="text-sm text-gray-600">تقدم ملموس في المشاريع الكبرى، وازدهار السياحة والثقافة والترفيه، وتمكين القطاع الخاص والمنشآت الصغيرة والمتوسطة.</p>
+            </div>
+          </div>
+
+          <!-- مرحلة 3 -->
+          <div class="md:grid md:grid-cols-2 md:gap-10 items-center relative">
+            <div class="md:text-left bg-white p-6 rounded-2xl border border-saudi-sand shadow-sm">
+              <span class="inline-block px-3 py-1 rounded-full bg-saudi-deep text-saudi-goldLight text-xs font-bold mb-2">المرحلة الثالثة (2026 - 2030)</span>
+              <h3 class="font-display font-bold text-xl text-saudi-deep mb-2">استدامة الأثر والريادة العالمية</h3>
+              <p class="text-sm text-gray-600">تعظيم أثر الإصلاحات والمشاريع، وتحقيق مستهدفات الاستدامة البيئية والابتكار، واستضافة الفعاليات العالمية الكبرى مثل إكسبو 2030.</p>
+            </div>
+            <div class="hidden md:block"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأسئلة الشائعة -->
+      <div class="bg-saudi-cream/70 py-16 border-t border-saudi-sand">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10 reveal">
+            <span class="text-saudi-primary font-bold text-sm">إجابات واضحة</span>
+            <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">الأسئلة الشائعة حول رؤية 2030</h2>
+          </div>
+          <div id="faqContainer" class="space-y-4 reveal">
+            <!-- تُعبأ ديناميكياً من JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 3: الإنجازات الوطنية + الرسوم البيانية                         -->
+    <!-- ===================================================================== -->
+    <section id="page-achievements" class="page-view">
+      <div class="hero-bg text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-saudi-goldLight text-xs font-bold">10 مجالات حيوية</span>
+          <h1 class="font-display font-black text-3xl sm:text-5xl mt-2 mb-4">الإنجازات الوطنية</h1>
+          <p class="text-white/85 max-w-3xl text-base sm:text-lg leading-relaxed">
+            استعراض تفاعلي لأبرز ما حققته المملكة العربية السعودية عبر عشرة مجالات استراتيجية، مدعومة بمؤشرات ورسوم بيانية مقارنة.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <!-- أزرار التصفية -->
+        <div id="achievementFilters" class="flex flex-wrap gap-2 mb-10">
+          <!-- تُعبأ ديناميكياً -->
+        </div>
+
+        <!-- شبكة بطاقات الإنجازات -->
+        <div id="achievementsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- تُعبأ ديناميكياً -->
+        </div>
+
+        <!-- لوحة الرسوم البيانية التفاعلية (Chart.js) -->
+        <div class="mt-20 pt-14 border-t border-saudi-sand">
+          <div class="mb-10">
+            <span class="text-saudi-primary font-bold text-sm">لوحة المؤشرات البيانية</span>
+            <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">مقارنة خط الأساس والمحقق والمستهدف</h2>
+            <p class="text-sm text-gray-600 mt-2">المصدر: التقارير السنوية الرسمية لرؤية السعودية 2030 والهيئة العامة للإحصاء (بيانات معلنة 2023-2024).</p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-saudi-sand shadow-sm">
+              <h3 class="font-display font-bold text-lg text-saudi-deep mb-4">تقدم نسب المؤشرات الرئيسية (%)</h3>
+              <div class="relative h-80 w-full">
+                <canvas id="barMetricsChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-saudi-sand shadow-sm">
+              <h3 class="font-display font-bold text-lg text-saudi-deep mb-4">توزيع الناتج المحلي الإجمالي (تقريبي)</h3>
+              <div class="relative h-80 w-full flex items-center justify-center">
+                <canvas id="doughnutGdpChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 4: المشاريع الوطنية الكبرى                                     -->
+    <!-- ===================================================================== -->
+    <section id="page-projects" class="page-view">
+      <div class="hero-bg text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-saudi-goldLight text-xs font-bold">7 مشاريع عملاقة</span>
+          <h1 class="font-display font-black text-3xl sm:text-5xl mt-2 mb-4">المشاريع الوطنية الكبرى</h1>
+          <p class="text-white/85 max-w-3xl text-base sm:text-lg leading-relaxed">
+            مشاريع نوعية تعيد صياغة مفهوم المدن الذكية والسياحة المستدامة والترفيه والتراث والطاقة في المنطقة والعالم. انقر على أي مشروع لاستعراض التفاصيل الكاملة.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- تُعبأ ديناميكياً -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 5: المستقبل والمصادر + معرض الصور                              -->
+    <!-- ===================================================================== -->
+    <section id="page-future" class="page-view">
+      <div class="hero-bg text-white py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-saudi-goldLight text-xs font-bold">ما بعد 2030</span>
+          <h1 class="font-display font-black text-3xl sm:text-5xl mt-2 mb-4">المستقبل والمعرض الوطني</h1>
+          <p class="text-white/85 max-w-3xl text-base sm:text-lg leading-relaxed">
+            رؤية تستمر لما بعد عام 2030 في الاستدامة والابتكار والمدن الذكية، مع محطات تاريخ المملكة، ومعرض صور فني تفاعلي، وروابط المصادر الرسمية.
+          </p>
+        </div>
+      </div>
+
+      <!-- طموحات ما بعد 2030 -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="mb-10 reveal">
+          <span class="text-saudi-primary font-bold text-sm">آفاق المستقبل</span>
+          <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">طموحات المملكة لما بعد 2030</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">🌱</div>
+            <h3 class="font-bold text-saudi-deep mb-2">الاقتصاد المستدام</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">تعظيم القطاعات غير النفطية والاقتصاد الدائري للكربون لتحقيق نمو متوازن وطويل الأمد.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">🏙️</div>
+            <h3 class="font-bold text-saudi-deep mb-2">المدن الذكية</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">توظيف البيانات والذكاء الاصطناعي في النقل والطاقة والخدمات الحضرية المستدامة.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">☀️</div>
+            <h3 class="font-bold text-saudi-deep mb-2">الطاقة النظيفة</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">الوصول للحياد الصفري بحلول 2060 والتوسع في الطاقة الشمسية والرياح والهيدروجين الأخضر.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">🔬</div>
+            <h3 class="font-bold text-saudi-deep mb-2">الابتكار والبحث العلمي</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">رفع الإنفاق على البحث والتطوير وتعزيز براءات الاختراع والجامعات البحثية العالمية.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">🎓</div>
+            <h3 class="font-bold text-saudi-deep mb-2">تطوير التعليم</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">تأهيل الكفاءات الوطنية بمهارات المستقبل والتعلم مدى الحياة.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">🚀</div>
+            <h3 class="font-bold text-saudi-deep mb-2">تمكين الشباب</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">دعم ريادة الأعمال والابتكار ومشاركة الشباب في قيادة المؤسسات والمشاريع الكبرى.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">✈️</div>
+            <h3 class="font-bold text-saudi-deep mb-2">السياحة والاستثمار</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">ترسيخ المملكة كوجهة سياحية واستثمارية عالمية على مدار العام.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-saudi-sand card-hover">
+            <div class="text-2xl mb-3">💚</div>
+            <h3 class="font-bold text-saudi-deep mb-2">تحسين جودة الحياة</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">الارتقاء بالمدن السعودية لتصنيفها ضمن أفضل مدن العالم للعيش والعمل.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- معرض الصور التفاعلي -->
+      <div class="bg-saudi-cream py-16 border-y border-saudi-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-8">
+            <span class="text-saudi-primary font-bold text-sm">لوحات بصرية فنية</span>
+            <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">معرض الصور التفاعلي</h2>
+            <p class="text-sm text-gray-600 mt-1">انقر على أي لوحة لفتح العارض المكبّر (Lightbox) واستعراض التفاصيل.</p>
+          </div>
+
+          <div id="galleryFilters" class="flex flex-wrap gap-2 mb-8">
+            <!-- تُعبأ ديناميكياً -->
+          </div>
+
+          <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- تُعبأ ديناميكياً -->
+          </div>
+        </div>
+      </div>
+
+      <!-- المصادر والروابط الرسمية -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="mb-10">
+          <span class="text-saudi-primary font-bold text-sm">الموثوقية والمرجعية</span>
+          <h2 class="font-display font-extrabold text-3xl text-saudi-deep mt-1">المصادر والروابط الحكومية الرسمية</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <a href="https://www.vision2030.gov.sa/ar/" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-white border border-saudi-sand hover:border-saudi-primary transition-all flex items-center justify-between group">
+            <div>
+              <div class="font-bold text-saudi-deep group-hover:text-saudi-primary">البوابة الرسمية لرؤية السعودية 2030</div>
+              <div class="text-xs text-gray-500 mt-1">vision2030.gov.sa</div>
+            </div>
+            <span class="text-saudi-gold text-xl">↗</span>
+          </a>
+          <a href="https://www.spa.gov.sa/" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-white border border-saudi-sand hover:border-saudi-primary transition-all flex items-center justify-between group">
+            <div>
+              <div class="font-bold text-saudi-deep group-hover:text-saudi-primary">وكالة الأنباء السعودية (واس)</div>
+              <div class="text-xs text-gray-500 mt-1">spa.gov.sa</div>
+            </div>
+            <span class="text-saudi-gold text-xl">↗</span>
+          </a>
+          <a href="https://www.stats.gov.sa/ar" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-white border border-saudi-sand hover:border-saudi-primary transition-all flex items-center justify-between group">
+            <div>
+              <div class="font-bold text-saudi-deep group-hover:text-saudi-primary">الهيئة العامة للإحصاء</div>
+              <div class="text-xs text-gray-500 mt-1">stats.gov.sa</div>
+            </div>
+            <span class="text-saudi-gold text-xl">↗</span>
+          </a>
+          <a href="https://www.neom.com/ar-sa" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-white border border-saudi-sand hover:border-saudi-primary transition-all flex items-center justify-between group">
+            <div>
+              <div class="font-bold text-saudi-deep group-hover:text-saudi-primary">مشروع نيوم</div>
+              <div class="text-xs text-gray-500 mt-1">neom.com</div>
+            </div>
+            <span class="text-saudi-gold text-xl">↗</span>
+          </a>
+          <a href="https://www.visitsaudi.com/ar" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-white border border-saudi-sand hover:border-saudi-primary transition-all flex items-center justify-between group">
+            <div>
+              <div class="font-bold text-saudi-deep group-hover:text-saudi-primary">روح السعودية (السياحة)</div>
+              <div class="text-xs text-gray-500 mt-1">visitsaudi.com</div>
+            </div>
+            <span class="text-saudi-gold text-xl">↗</span>
+          </a>
+          <a href="https://www.pif.gov.sa/ar/" target="_blank" rel="noopener" class="p-5 rounded-2xl bg-white border border-saudi-sand hover:border-saudi-primary transition-all flex items-center justify-between group">
+            <div>
+              <div class="font-bold text-saudi-deep group-hover:text-saudi-primary">صندوق الاستثمارات العامة</div>
+              <div class="text-xs text-gray-500 mt-1">pif.gov.sa</div>
+            </div>
+            <span class="text-saudi-gold text-xl">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== التذييل (Footer) ==================== -->
+  <footer class="bg-saudi-deep text-white border-t border-saudi-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <div>
+          <div class="font-display font-extrabold text-xl text-saudi-goldLight mb-2">المملكة العربية السعودية</div>
+          <p class="text-sm text-white/75 leading-relaxed">
+            منصة رقمية وطنية تستعرض مسيرة الإنجازات ومشاريع رؤية السعودية 2030 وطموحات المستقبل بأسلوب تفاعلي موثق.
+          </p>
+        </div>
+        <div>
+          <div class="font-bold text-sm text-saudi-goldLight mb-3">روابط سريعة</div>
+          <div class="grid grid-cols-2 gap-2 text-sm text-white/80">
+            <button onclick="navigateTo('home')" class="text-right hover:text-saudi-goldLight">الرئيسية</button>
+            <button onclick="navigateTo('vision')" class="text-right hover:text-saudi-goldLight">رؤية 2030</button>
+            <button onclick="navigateTo('achievements')" class="text-right hover:text-saudi-goldLight">الإنجازات الوطنية</button>
+            <button onclick="navigateTo('projects')" class="text-right hover:text-saudi-goldLight">المشاريع الكبرى</button>
+            <button onclick="navigateTo('future')" class="text-right hover:text-saudi-goldLight">المستقبل والمعرض</button>
+          </div>
+        </div>
+        <div class="text-sm text-white/70 md:text-left">
+          <p class="mb-2">البيانات والإحصائيات مبنية على التقارير السنوية الرسمية المعلنة لرؤية 2030.</p>
+          <p class="text-xs text-white/50">آخر تحديث للمحتوى: ديسمبر 2026</p>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/60">
+        © 2026 منصة «المملكة العربية السعودية | إنجازات نحو المستقبل 2030» — مشروع وطني تعريفي تفاعلي.
+      </div>
+    </div>
+  </footer>
+
+  <!-- زر العودة للأعلى -->
+  <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-saudi-primary text-white shadow-xl border border-saudi-gold/40 flex items-center justify-center opacity-0 pointer-events-none transition-all hover:bg-saudi-dark hover:scale-110" aria-label="العودة للأعلى">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- ==================== نافذة البحث الداخلي (Modal) ==================== -->
+  <div id="searchModal" class="fixed inset-0 z-[60] hidden items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-saudi-gold/30">
+      <div class="p-4 border-b border-saudi-sand flex items-center gap-3">
+        <svg class="w-5 h-5 text-saudi-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="searchInput" type="text" oninput="performSearch(this.value)" placeholder="ابحث عن مشروع، إنجاز، أو برنامج (مثال: نيوم، الذكاء الاصطناعي، الدرعية)..." class="w-full text-sm sm:text-base focus:outline-none text-saudi-deep" />
+        <button onclick="closeSearchModal()" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-500">✕</button>
+      </div>
+      <div id="searchResults" class="max-h-96 overflow-y-auto p-4 space-y-2 text-sm">
+        <p class="text-gray-400 text-center py-8">ابدأ بالكتابة للبحث الفوري في محتوى المنصة...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تفاصيل المشروع (Modal) ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col border border-saudi-gold/40">
+      <div id="projectModalContent" class="overflow-y-auto">
+        <!-- يُعبأ ديناميكياً -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== عارض الصور المكبر (Lightbox) ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-3xl">
+      <button onclick="closeLightbox()" class="absolute -top-12 left-0 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-bold">إغلاق ✕</button>
+      <div id="lightboxContent" class="rounded-3xl overflow-hidden bg-saudi-deep border border-saudi-gold/40 shadow-2xl">
+        <!-- يُعبأ ديناميكياً -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    // ---------- البيانات الوطنية المنظمة ----------
+    const visionPrograms = [
+      { title: 'برنامج التحول الوطني', desc: 'تطوير البنية التحتية والخدمات الحكومية والتمكين الرقمي.' },
+      { title: 'برنامج تطوير القطاع المالي', desc: 'تعزيز الاستقرار المالي وتنويع مصادر التمويل والاستثمار.' },
+      { title: 'برنامج الإسكان', desc: 'تسهيل تملك الأسر السعودية للمساكن وزيادة المعروض العقاري.' },
+      { title: 'برنامج ضيوف الرحمن', desc: 'الارتقاء بتجربة الحجاج والمعتمرين في الحرمين الشريفين.' },
+      { title: 'برنامج جودة الحياة', desc: 'تعزيز الثقافة والترفيه والرياضة وتحسين نمط الحياة.' },
+      { title: 'برنامج الاستدامة المالية', desc: 'تحقيق التوازن المالي ورفع كفاءة الإنفاق الحكومي.' },
+      { title: 'برنامج صندوق الاستثمارات العامة', desc: 'تعظيم أصول الصندوق وإطلاق القطاعات والمشاريع الكبرى.' },
+      { title: 'برنامج تطوير الصناعة الوطنية', desc: 'تحويل المملكة إلى قوة صناعية رائدة ومنصة لوجستية عالمية.' },
+      { title: 'برنامج التخصيص', desc: 'تعزيز دور القطاع الخاص في تقديم الخدمات والأصول الحكومية.' },
+      { title: 'برنامج تحول القطاع الصحي', desc: 'تحسين جودة الرعاية الصحية وتعزيز الوقاية والابتكار الطبي.' },
+      { title: 'برنامج تنمية القدرات البشرية', desc: 'تأهيل المواطن للمنافسة عالمياً عبر التعليم والتدريب المستمر.' }
+    ];
+
+    const faqs = [
+      { q: 'متى أُطلقت رؤية السعودية 2030؟', a: 'أُطلقت رسمياً في 25 أبريل 2016م الموافق 18 رجب 1437هـ بقرار من مجلس الوزراء برئاسة خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز.' },
+      { q: 'ما الهدف الرئيسي من رؤية السعودية 2030؟', a: 'بناء اقتصاد متنوع ومستدام، ومجتمع حيوي ينعم بجودة حياة عالية، ووطن طموح يتمتع بحكومة فاعلة وشفافة.' },
+      { q: 'كم عدد برامج تحقيق الرؤية؟', a: 'تعتمد الرؤية في مرحلتها الحالية على 11 برنامجاً تنفيذياً رئيسياً تعمل بتكامل لتحقيق الأهداف الاستراتيجية.' },
+      { q: 'هل تعتمد المنصة على أرقام ومصادر رسمية؟', a: 'نعم، جميع المؤشرات تستند إلى البيانات المعلنة في التقارير السنوية لرؤية 2030 والهيئة العامة للإحصاء ووزارات المملكة.' }
+    ];
+
+    const achievements = [
+      { category: 'الاقتصاد والاستثمار', title: 'تنوع الناتج المحلي وجذب الاستثمار', summary: 'ارتفاع مساهمة الأنشطة غير النفطية إلى نحو 52% مع توسع صندوق الاستثمارات العامة.', example: 'مبادرة استثمارات عالمية في التقنية والطاقة والسياحة.', source: 'https://www.vision2030.gov.sa/ar/', sourceLabel: 'رؤية 2030' },
+      { category: 'التقنية والذكاء الاصطناعي', title: 'الريادة في الحكومة الرقمية وAI', summary: 'إطلاق الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) ومنصات حكومية رقمية متكاملة.', example: 'منصة أبشر، نفاذ، وتطبيق توكلنا للخدمات الموحدة.', source: 'https://sdaia.gov.sa/', sourceLabel: 'سدايا' },
+      { category: 'السياحة والترفيه', title: 'قفزة سياحية عالمية', summary: 'تجاوز عدد السياح 109 ملايين سائح محلي ودولي، وتحديث المستهدف إلى 150 مليوناً بحلول 2030.', example: 'مواسم السعودية، العلا، ووجهات البحر الأحمر.', source: 'https://www.visitsaudi.com/ar', sourceLabel: 'روح السعودية' },
+      { category: 'التعليم والبحث العلمي', title: 'تطوير المناهج والابتعاث', summary: 'تحديث استراتيجية الابتعاث وإطلاق برنامج تنمية القدرات البشرية لدعم مهارات المستقبل.', example: 'تقدم الجامعات السعودية في التصنيفات الدولية.', source: 'https://www.moe.gov.sa/', sourceLabel: 'وزارة التعليم' },
+      { category: 'الصناعة والطاقة', title: 'التحول نحو الطاقة المتجددة', summary: 'توسيع مشاريع الطاقة الشمسية والرياح ومشروع الهيدروجين الأخضر في نيوم.', example: 'مجمع سكاكا ودومة الجندل لطاقة الرياح.', source: 'https://www.moenergy.gov.sa/', sourceLabel: 'وزارة الطاقة' },
+      { category: 'الرياضة', title: 'استضافة الأحداث العالمية', summary: 'ازدهار الدوري السعودي للمحترفين واستضافة البطولات العالمية الكبرى.', example: 'الفوز باستضافة كأس آسيا 2027 وكأس العالم 2034.', source: 'https://www.mos.gov.sa/', sourceLabel: 'وزارة الرياضة' },
+      { category: 'الثقافة والتراث', title: 'إحياء التراث الوطني', summary: 'تأسيس 11 هيئة ثقافية وتسجيل مواقع تراثية جديدة في قائمة اليونسكو.', example: 'الدرعية التاريخية، جدة التاريخية، والحِجر بالعلا.', source: 'https://www.moc.gov.sa/', sourceLabel: 'وزارة الثقافة' },
+      { category: 'البيئة والاستدامة', title: 'مبادرة السعودية الخضراء', summary: 'زراعة المليارات من الأشجار وحماية المناطق الطبيعية للوصول إلى الحياد الصفري 2060.', example: 'إنشاء المحميات الملكية ومشاريع التشجير الكبرى.', source: 'https://www.greeninitiatives.gov.sa/', sourceLabel: 'السعودية الخضراء' },
+      { category: 'الصحة وجودة الحياة', title: 'التحول الصحي الرقمي', summary: 'توسيع خدمات الطب الاتصالي، ومستشفى صحة الافتراضي، والملف الصحي الموحد.', example: 'تطبيق صحتي والمبادرات الوقائية الشاملة.', source: 'https://www.moh.gov.sa/', sourceLabel: 'وزارة الصحة' },
+      { category: 'تمكين الشباب والمرأة', title: 'مشاركة قيادية فاعلة', summary: 'ارتفاع مشاركة المرأة في سوق العمل إلى أكثر من 35% متجاوزة المستهدف الأصلي (30%).', example: 'تولي مناصب قيادية ودبلوماسية وتقنية متقدمة.', source: 'https://www.stats.gov.sa/ar', sourceLabel: 'هيئة الإحصاء' }
+    ];
+
+    const projects = [
+      { id: 'neom', name: 'نيوم (NEOM)', location: 'شمال غرب المملكة - تبوك', colorFrom: '#004d26', colorTo: '#0f8a4b', brief: 'مشروع مدينة مستقبلية ذكية تعتمد بالكامل على الطاقة النظيفة والتقنيات المتقدمة.', goals: 'ابتكار نموذج عالمي للحياة المستدامة، ويضم ذا لاين، أوكساغون، تروجينا، وسندالة.', impact: 'جذب استثمارات ضخمة وخلق مئات الآلاف من الوظائف النوعية في قطاعات المستقبل.', url: 'https://www.neom.com/ar-sa' },
+      { id: 'redsea', name: 'مشروع البحر الأحمر', location: 'الساحل الغربي للمملكة', colorFrom: '#0a4f59', colorTo: '#006C35', brief: 'وجهة سياحية فاخرة ومتجددة تمتد على أرخبيل يضم أكثر من 90 جزيرة بكر.', goals: 'تقديم سياحة متجددة تحافظ على النظم البيئية والشعاب المرجانية مع طاقة نظيفة 100%.', impact: 'دعم القطاع السياحي غير النفطي ووضع الساحل السعودي على خارطة السياحة الفاخرة.', url: 'https://www.redseaglobal.com/ar/' },
+      { id: 'qiddiya', name: 'القدية', location: 'جنوب غرب الرياض', colorFrom: '#5b3a12', colorTo: '#C5A059', brief: 'عاصمة الترفيه والرياضة والفنون في المملكة العربية السعودية.', goals: 'إنشاء مدن ألعاب عالمية ومضامير سباق ومرافق ثقافية ورياضية متكاملة.', impact: 'تعزيز جودة الحياة للمواطنين والمقيمين واستقطاب الزوار من حول العالم.', url: 'https://qiddiya.com/ar/' },
+      { id: 'diriyah', name: 'الدرعية (بوابة الدرعية)', location: 'الرياض - منطقة الدرعية', colorFrom: '#6e4e26', colorTo: '#004d26', brief: 'مشروع تطوير جوهرة المملكة ومهد الدولة السعودية الأولى بأسلوب معماري نجدي أصيل.', goals: 'ترميم حي الطريف التاريخي وبناء متاحف وأسواق وفنادق تراثية عالمية.', impact: 'حفظ الهوية الوطنية وتحويل الدرعية إلى وجهة ثقافية وتاريخية رائدة.', url: 'https://www.diriyah.sa/' },
+      { id: 'roshn', name: 'روشن (ROSHN)', location: 'عدة مناطق في المملكة', colorFrom: '#006C35', colorTo: '#0a3820', brief: 'المطور العقاري الوطني الرائد التابع لصندوق الاستثمارات العامة.', goals: 'تطوير مجتمعات سكنية متكاملة وحيوية ترفع نسبة تملك المساكن للأسر السعودية.', impact: 'تحسين المشهد الحضري وتوفير بيئة معيشية صحية ومستدامة.', url: 'https://www.roshn.sa/ar' },
+      { id: 'metro', name: 'قطار الرياض (المترو)', location: 'مدينة الرياض', colorFrom: '#0a3820', colorTo: '#C5A059', brief: 'أحد أكبر مشاريع النقل العام الحضري في العالم، بـ 6 مسارات رئيسية.', goals: 'تخفيف الازدحام المروري وتوفير نقل عام ذكي وموثوق وصديق للبيئة.', impact: 'نقلة نوعية في جودة الحياة والتنقل داخل العاصمة الرياض.', url: 'https://www.rcrc.gov.sa/' },
+      { id: 'spark', name: 'مدينة الملك سلمان للطاقة (سبارك)', location: 'المنطقة الشرقية', colorFrom: '#1c3b2f', colorTo: '#006C35', brief: 'مركز صناعي ولوجستي عالمي لقطاع الطاقة والصناعات المرتبطة بها.', goals: 'توطين سلاسل الإمداد في الطاقة ودعم التنوع الصناعي والابتكار.', impact: 'تعزيز مكانة المنطقة الشرقية كمحور عالمي للطاقة والصناعة.', url: 'https://www.spark.sa/' }
+    ];
+
+    const galleryItems = [
+      { category: 'الرياض والمدن السعودية', title: 'أفق مدينة الرياض المعماري', desc: 'مشهد يجسد النهضة العمرانية الحديثة في قلب العاصمة السعودية.', grad: 'from-[#062816] via-[#004d26] to-[#006C35]' },
+      { category: 'المعالم التاريخية', title: 'الدرعية التاريخية - حي الطريف', desc: 'عمارة نجدية أصيلة مسجلة في قائمة التراث العالمي لليونسكو.', grad: 'from-[#5a3e1b] via-[#8c6430] to-[#C5A059]' },
+      { category: 'المشاريع الحديثة', title: 'نيوم ومدن المستقبل الذكية', desc: 'رؤية معمارية مبتكرة تعتمد على الطاقة النظيفة والتناغم مع الطبيعة.', grad: 'from-[#004d26] via-[#0f766e] to-[#062816]' },
+      { category: 'الطبيعة والوجهات السياحية', title: 'جزر البحر الأحمر البكر', desc: 'مياه فيروزية وطبيعة بحرية خلابة تفتح آفاقاً جديدة للسياحة المتجددة.', grad: 'from-[#0f5b6b] via-[#006C35] to-[#0a3820]' },
+      { category: 'الطبيعة والوجهات السياحية', title: 'تشكيلات العلا الصخرية', desc: 'متحف حي يجمع بين عراقة الحضارات وجمال الصحراء العربية.', grad: 'from-[#7c4d25] via-[#a37237] to-[#4a2f15]' },
+      { category: 'الفعاليات الوطنية والعالمية', title: 'مواسم السعودية وإكسبو 2030', desc: 'استضافة كبرى الفعاليات الثقافية والرياضية والاقتصادية العالمية.', grad: 'from-[#0a3820] via-[#006C35] to-[#C5A059]' }
+    ];
+
+    // ---------- التنقل بين الصفحات (SPA) ----------
+    let chartsInitialized = false;
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => {
+        p.classList.remove('active');
+      });
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active-nav', btn.dataset.nav === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        observeReveals();
+        if (pageId === 'achievements' && !chartsInitialized) {
+          initCharts();
+          chartsInitialized = true;
+        }
+      }, 150);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    // ---------- تعبئة المحتوى الديناميكي ----------
+    function renderHomeProjectsPreview() {
+      const container = document.getElementById('homeProjectsPreview');
+      container.innerHTML = projects.slice(0, 3).map(p => `
+        <div onclick="openProjectModal('${p.id}')" class="cursor-pointer rounded-3xl overflow-hidden bg-white border border-saudi-sand shadow-sm card-hover zoom-img-wrapper">
+          <div class="h-44 p-6 flex flex-col justify-end text-white relative" style="background: linear-gradient(135deg, ${p.colorFrom}, ${p.colorTo});">
+            <span class="text-[11px] bg-black/25 backdrop-blur-sm px-3 py-1 rounded-full self-start mb-2">${p.location}</span>
+            <h3 class="font-display font-extrabold text-xl">${p.name}</h3>
+          </div>
+          <div class="p-5">
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">${p.brief}</p>
+            <span class="text-saudi-primary text-xs font-bold">استعراض تفاصيل المشروع ←</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderVisionPrograms() {
+      const container = document.getElementById('visionProgramsGrid');
+      container.innerHTML = visionPrograms.map((prog, idx) => `
+        <div class="bg-white p-5 rounded-2xl border border-saudi-sand shadow-sm card-hover flex gap-4 items-start">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-saudi-primary/10 text-saudi-primary font-display font-black flex items-center justify-center">
+            ${idx + 1}
+          </div>
+          <div>
+            <h3 class="font-bold text-saudi-deep text-sm sm:text-base mb-1">${prog.title}</h3>
+            <p class="text-xs text-gray-600 leading-relaxed">${prog.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = faqs.map((f, i) => `
+        <div class="rounded-2xl bg-white border border-saudi-sand overflow-hidden shadow-sm">
+          <button onclick="toggleFaq(${i})" class="w-full px-6 py-4 text-right flex items-center justify-between font-bold text-saudi-deep hover:bg-saudi-cream/50 transition-colors">
+            <span>${f.q}</span>
+            <span id="faq-icon-${i}" class="text-saudi-gold text-xl transition-transform">+</span>
+          </button>
+          <div id="faq-body-${i}" class="hidden px-6 pb-5 text-sm text-gray-600 leading-relaxed border-t border-saudi-sand/60 pt-3">
+            ${f.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(i) {
+      const body = document.getElementById('faq-body-' + i);
+      const icon = document.getElementById('faq-icon-' + i);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // ---------- الإنجازات الوطنية + التصفية ----------
+    function renderAchievements(filter = 'الكل') {
+      const categories = ['الكل', ...achievements.map(a => a.category)];
+      const filterContainer = document.getElementById('achievementFilters');
+      filterContainer.innerHTML = categories.map(cat => `
+        <button onclick="renderAchievements('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${filter === cat ? 'bg-saudi-primary text-white border-saudi-primary shadow-md' : 'bg-white text-saudi-deep border-saudi-sand hover:border-saudi-gold'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      const filtered = filter === 'الكل' ? achievements : achievements.filter(a => a.category === filter);
+      const grid = document.getElementById('achievementsGrid');
+      grid.innerHTML = filtered.map(a => `
+        <div class="rounded-3xl bg-white border border-saudi-sand p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-saudi-gold/15 text-saudi-deep text-[11px] font-bold mb-3">${a.category}</span>
+            <h3 class="font-display font-extrabold text-lg text-saudi-deep mb-2">${a.title}</h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-3">${a.summary}</p>
+            <div class="p-3 rounded-xl bg-saudi-cream text-xs text-gray-700 border border-saudi-sand/70">
+              <strong class="text-saudi-primary">مثال واقعي:</strong> ${a.example}
+            </div>
+          </div>
+          <a href="${a.source}" target="_blank" rel="noopener" class="mt-4 pt-3 border-t border-saudi-sand flex items-center justify-between text-xs font-bold text-saudi-primary hover:text-saudi-dark">
+            <span>المصدر الرسمي: ${a.sourceLabel}</span>
+            <span>↗</span>
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // ---------- المشاريع الكبرى + Modal ----------
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = projects.map(p => `
+        <div onclick="openProjectModal('${p.id}')" class="cursor-pointer rounded-3xl overflow-hidden bg-white border border-saudi-sand shadow-sm card-hover zoom-img-wrapper flex flex-col">
+          <div class="h-48 p-6 flex flex-col justify-end text-white relative" style="background: linear-gradient(135deg, ${p.colorFrom}, ${p.colorTo});">
+            <div class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white text-sm">↗</div>
+            <span class="text-[11px] bg-black/25 backdrop-blur-sm px-3 py-1 rounded-full self-start mb-2">${p.location}</span>
+            <h3 class="font-display font-extrabold text-2xl">${p.name}</h3>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between">
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">${p.brief}</p>
+            <button class="text-saudi-primary font-bold text-sm text-right hover:text-saudi-dark">فتح التفاصيل الكاملة ←</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      const modal = document.getElementById('projectModal');
+      const content = document.getElementById('projectModalContent');
+      content.innerHTML = `
+        <div class="p-8 text-white relative" style="background: linear-gradient(135deg, ${p.colorFrom}, ${p.colorTo});">
+          <button onclick="closeProjectModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 text-white font-bold">✕</button>
+          <span class="inline-block text-xs bg-white/20 px-3 py-1 rounded-full mb-3">${p.location}</span>
+          <h2 class="font-display font-black text-3xl">${p.name}</h2>
+        </div>
+        <div class="p-7 space-y-5 text-sm leading-relaxed">
+          <div>
+            <h4 class="font-bold text-saudi-primary mb-1">نبذة عن المشروع</h4>
+            <p class="text-gray-700">${p.brief}</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-saudi-primary mb-1">الأهداف الرئيسية</h4>
+            <p class="text-gray-700">${p.goals}</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-saudi-primary mb-1">الأهمية الاقتصادية والاجتماعية</h4>
+            <p class="text-gray-700">${p.impact}</p>
+          </div>
+          <div class="pt-4 border-t border-saudi-sand flex flex-wrap gap-3 justify-between items-center">
+            <a href="${p.url}" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-xl bg-saudi-primary text-white font-bold hover:bg-saudi-dark transition-colors">زيارة الموقع الرسمي ↗</a>
+            <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200">إغلاق</button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------- معرض الصور + Lightbox ----------
+    function renderGallery(filter = 'الكل') {
+      const cats = ['الكل', 'الرياض والمدن السعودية', 'المعالم التاريخية', 'المشاريع الحديثة', 'الطبيعة والوجهات السياحية', 'الفعاليات الوطنية والعالمية'];
+      document.getElementById('galleryFilters').innerHTML = cats.map(c => `
+        <button onclick="renderGallery('${c}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${filter === c ? 'bg-saudi-deep text-saudi-goldLight border-saudi-deep' : 'bg-white text-saudi-deep border-saudi-sand hover:border-saudi-gold'}">
+          ${c}
+        </button>
+      `).join('');
+
+      const items = filter === 'الكل' ? galleryItems : galleryItems.filter(g => g.category === filter);
+      document.getElementById('galleryGrid').innerHTML = items.map((g, idx) => `
+        <div onclick="openLightbox(${galleryItems.indexOf(g)})" class="cursor-pointer rounded-3xl overflow-hidden shadow-sm card-hover bg-gradient-to-br ${g.grad} text-white h-60 p-6 flex flex-col justify-end relative group">
+          <div class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/15 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">🔍</div>
+          <span class="text-[11px] bg-black/25 px-3 py-1 rounded-full self-start mb-2">${g.category}</span>
+          <h3 class="font-display font-bold text-xl">${g.title}</h3>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(index) {
+      const g = galleryItems[index];
+      if (!g) return;
+      document.getElementById('lightboxContent').innerHTML = `
+        <div class="h-80 sm:h-96 bg-gradient-to-br ${g.grad} flex flex-col justify-end p-8 text-white">
+          <span class="text-xs bg-black/30 px-3 py-1 rounded-full self-start mb-3">${g.category}</span>
+          <h3 class="font-display font-black text-2xl sm:text-3xl mb-2">${g.title}</h3>
+          <p class="text-sm text-white/85 max-w-xl">${g.desc}</p>
+        </div>
+      `;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------- البحث الداخلي ----------
+    function openSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('searchInput').focus(), 100);
+    }
+
+    function closeSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function performSearch(query) {
+      const q = query.trim().toLowerCase();
+      const box = document.getElementById('searchResults');
+      if (!q) {
+        box.innerHTML = '<p class="text-gray-400 text-center py-8">ابدأ بالكتابة للبحث الفوري في محتوى المنصة...</p>';
+        return;
+      }
+
+      const results = [];
+      projects.forEach(p => {
+        if (p.name.toLowerCase().includes(q) || p.brief.toLowerCase().includes(q) || p.location.toLowerCase().includes(q)) {
+          results.push({ type: 'مشروع وطني', title: p.name, action: `closeSearchModal(); navigateTo('projects'); openProjectModal('${p.id}');` });
+        }
+      });
+      achievements.forEach(a => {
+        if (a.category.toLowerCase().includes(q) || a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q)) {
+          results.push({ type: 'إنجاز وطني', title: `${a.category} — ${a.title}`, action: `closeSearchModal(); navigateTo('achievements'); renderAchievements('${a.category}');` });
+        }
+      });
+      visionPrograms.forEach(pr => {
+        if (pr.title.toLowerCase().includes(q) || pr.desc.toLowerCase().includes(q)) {
+          results.push({ type: 'برنامج رؤية 2030', title: pr.title, action: `closeSearchModal(); navigateTo('vision');` });
+        }
+      });
+
+      if (results.length === 0) {
+        box.innerHTML = '<p class="text-gray-500 text-center py-8">لم يتم العثور على نتائج مطابقة.</p>';
+        return;
+      }
+
+      box.innerHTML = results.map(r => `
+        <button onclick="${r.action}" class="w-full text-right p-3.5 rounded-xl hover:bg-saudi-cream border border-transparent hover:border-saudi-sand transition-all flex items-center justify-between">
+          <span class="font-bold text-saudi-deep">${r.title}</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-saudi-primary/10 text-saudi-primary font-semibold">${r.type}</span>
+        </button>
+      `).join('');
+    }
+
+    // ---------- الرسوم البيانية (Chart.js) ----------
+    function initCharts() {
+      const ctxBar = document.getElementById('barMetricsChart');
+      if (ctxBar) {
+        new Chart(ctxBar, {
+          type: 'bar',
+          data: {
+            labels: ['تملك المساكن', 'مشاركة المرأة', 'الأنشطة غير النفطية'],
+            datasets: [
+              { label: 'خط الأساس (2016)', data: [47, 19.4, 43], backgroundColor: '#EAE5DA', borderRadius: 6 },
+              { label: 'المحقق (2023/2024)', data: [63.7, 35.3, 52], backgroundColor: '#006C35', borderRadius: 6 },
+              { label: 'المستهدف 2030', data: [70, 30, 50], backgroundColor: '#C5A059', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { family: 'Readex Pro' } } }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 85 }
+            }
+          }
+        });
+      }
+
+      const ctxDoughnut = document.getElementById('doughnutGdpChart');
+      if (ctxDoughnut) {
+        new Chart(ctxDoughnut, {
+          type: 'doughnut',
+          data: {
+            labels: ['الأنشطة غير النفطية', 'الأنشطة النفطية والغاز'],
+            datasets: [{
+              data: [52, 48],
+              backgroundColor: ['#006C35', '#C5A059'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { family: 'Readex Pro' } } }
+            }
+          }
+        });
+      }
+    }
+
+    // ---------- العدادات المتحركة والظهور عند التمرير ----------
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1400;
+        const start = performance.now();
+        function update(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    function observeReveals() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (window.scrollY > 400) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    // التهيئة عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHomeProjectsPreview();
+      renderVisionPrograms();
+      renderFaqs();
+      renderAchievements();
+      renderProjects();
+      renderGallery();
+      observeReveals();
+      animateCounters();
+    });
+  </script>
+</body>
+</html>
